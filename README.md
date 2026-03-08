@@ -78,20 +78,4 @@ rank = round((1 - (promedio_general / escala_maxima)) * (total_alumnos - 1) + 1)
 - Los datos se guardan localmente en tu navegador.
 - No se envía información a servidores externos.
 
-## Publicación en GitHub Pages (opcional)
 
-1. Sube este proyecto a un repositorio.
-2. Ve a `Settings > Pages`.
-3. En **Source**, selecciona la rama principal y carpeta raíz (`/root`).
-4. Guarda y espera el enlace público.
-
-## Posibles mejoras futuras
-
-- Exportar datos a Excel/CSV.
-- Modo oscuro.
-- Histórico por ciclo académico.
-- Simulador de “qué nota necesito”.
-
-## Licencia
-
-Puedes usar este proyecto libremente para fines personales o académicos.
