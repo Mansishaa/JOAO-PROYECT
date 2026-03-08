@@ -1,0 +1,111 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Notas y Promedios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Resumen de Notas</h1>
+      <p>Registra cursos, pondera evaluaciones y mira tu promedio general con puesto estimado.</p>
+    </header>
+
+    <section class="card">
+      <h2>Configuración general</h2>
+      <div class="grid two">
+        <label>
+          Escala de nota máxima
+          <input id="max-grade" type="number" min="1" step="0.1" value="20" />
+        </label>
+        <label>
+          Número total de alumnos (para puesto)
+          <input id="class-size" type="number" min="1" step="1" value="100" />
+        </label>
+      </div>
+      <small class="hint">El puesto se estima comparando tu promedio en la escala elegida.</small>
+    </section>
+
+    <section class="card">
+      <h2>Agregar curso</h2>
+      <div class="grid three">
+        <label>
+          Nombre del curso
+          <input id="course-name" type="text" placeholder="Ej. Matemática" />
+        </label>
+        <label>
+          Créditos / peso del curso
+          <input id="course-weight" type="number" min="0.1" step="0.1" value="1" />
+        </label>
+        <button id="add-course" class="btn primary">Agregar curso</button>
+        <button id="add-seven" class="btn secondary">Crear 7 cursos</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Resumen</h2>
+      <div class="stats">
+        <article>
+          <h3>Promedio general</h3>
+          <p id="overall-average">0.00</p>
+        </article>
+        <article>
+          <h3>Puesto estimado</h3>
+          <p id="estimated-rank">-</p>
+        </article>
+        <article>
+          <h3>Promedio simple</h3>
+          <p id="simple-average">0.00</p>
+        </article>
+        <article>
+          <h3>Cursos registrados</h3>
+          <p id="course-count">0</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cursos y evaluaciones</h2>
+      <div id="courses" class="courses"></div>
+      <p id="empty-state" class="empty">Todavía no agregaste cursos.</p>
+    </section>
+  </main>
+
+  <template id="course-template">
+    <article class="course">
+      <header>
+        <h3 class="course-title"></h3>
+        <div class="course-meta"></div>
+        <button class="btn delete-course">Eliminar curso</button>
+      </header>
+      <div class="course-actions">
+        <input class="eval-name" type="text" placeholder="Evaluación (Ej. Parcial 1)" />
+        <input class="eval-grade" type="number" min="0" step="0.1" placeholder="Nota" />
+        <input class="eval-weight" type="number" min="0.1" step="0.1" placeholder="Peso %" />
+        <button class="btn add-eval">Agregar evaluación</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluación</th>
+            <th>Nota</th>
+            <th>Peso</th>
+            <th>Aporte</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody class="eval-list"></tbody>
+      </table>
+      <footer class="course-footer">
+        <span class="course-average">Promedio del curso: 0.00</span>
+        <span class="course-rank"></span>
+        <span class="course-weight-info"></span>
+      </footer>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
